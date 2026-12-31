@@ -105,7 +105,8 @@ if (!MODE_PHPIZE) {
 function get_version_numbers()
 {
 	var cin = file_get_contents("configure.ac");
-	var regex = /AC_INIT.+(\d+)\.(\d+)\.(\d+)([^\,^\]]*).+/g;
+	/* ELS: anchor on the version field; a greedy .+ would match the last x.y.z in a dotted extra version */
+	var regex = /AC_INIT\(\[PHP\],\[(\d+)\.(\d+)\.(\d+)([^\,^\]]*)\].+/g;
 
 	if (cin.match(new RegExp(regex))) {
 		PHP_VERSION = RegExp.$1;

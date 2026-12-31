@@ -3,6 +3,6 @@
 #define PHP_MAJOR_VERSION 8
 #define PHP_MINOR_VERSION 0
 #define PHP_RELEASE_VERSION 31
-#define PHP_EXTRA_VERSION "-els005"
-#define PHP_VERSION "8.0.31-els005"
+#define PHP_EXTRA_VERSION "-els01"
+#define PHP_VERSION "8.0.31-els01"
 #define PHP_VERSION_ID 80031

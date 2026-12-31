@@ -33,6 +33,13 @@
 
 #include <stdarg.h>
 
+#ifdef HAVE_UNISTD_H
+# include <unistd.h>
+#endif
+#ifdef ZEND_WIN32
+# include <process.h>
+#endif
+
 /* these variables are true statics/globals, and have to be mutex'ed on every access */
 ZEND_API HashTable module_registry;
 
@@ -2705,6 +2712,9 @@ ZEND_API void zend_deactivate_modules(void) /* {{{ */
 				p++;
 			}
 		}
+	} zend_catch {
+		/* module shutdown is incomplete */
+		_exit(1);
 	} zend_end_try();
 }
 /* }}} */

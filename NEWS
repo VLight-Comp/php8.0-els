@@ -1,23 +1,7 @@
 PHP                                                                        NEWS
 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
 
-19 Dec 2026, PHP 8.0.31-els005
-
-- MySQLnd:
-  . Fixed GHSA-2pc2-jj6q-5rph (MySQL string escaping bypass with the gb18030
-    charset can lead to SQL injection). (CVE-2026-151070) (KentarouTakeda)
-
-- Opcache:
-  . Fixed GHSA-72xx-jh52-448m (JIT memory corruption after a process is
-    terminated during a compilation). (CVE-2026-150691) (Kévin Dunglas)
-
-- Standard:
-  . Fixed GHSA-8w5p-3fr7-83xp (Shell escaping bypass with legacy charsets can
-    lead to command injection). (CVE-2026-128988) (Jakub Zelenka)
-  . Fixed GHSA-m3cg-vcm6-v2vc (Stale multibyte state in shell escaping can hang
-    requests on ZTS builds). (CVE-2026-150185) (Jakub Zelenka)
-
-18 Dec 2026, PHP 8.0.31-els004
+01 Jan 2027, PHP 8.0.31-els01
 
 - Apache2handler:
   . Fixed GHSA-6mvj-rw88-vq2q (PHP Apache module use-after-free during internal
@@ -25,31 +9,172 @@ PHP                                                                        NEWS
   . Fixed GHSA-q3c8-9r63-7m6r (PHP Apache module memory corruption after an
     included script is aborted). (CVE-2026-150630) (Jakub Zelenka)
 
-12 Dec 2026, PHP 8.0.31-els003
+- CGI:
+  . Fixed bug GHSA-9pqp-7h25-4f32 (Erroneous parsing of multipart form data).
+    (CVE-2024-8925) (Arnaud)
+  . Fixed bug GHSA-94p6-54jq-9mwp (cgi.force_redirect configuration is
+    bypassable due to the environment variable collision). (CVE-2024-8927)
+    (nielsdos)
+  . Fixed GHSA-5j3f-64r7-f564 (PHP-CGI out-of-bounds read and write during
+    PATH_INFO correction). (CVE-2026-129538) (Jakub Zelenka)
 
-- Filter:
-  . Fixed bug GHSA-w8qr-v226-r27w (Filter bypass in filter_var
-    FILTER_VALIDATE_URL). (CVE-2024-5458) (nielsdos)
-
-10 Dec 2026, PHP 8.0.31-els002
+- Core:
+  . Fixed GHSA-626f-5vcj-8h2p (Temporary files left behind by aborted requests
+    can fill the disk). (CVE-2024-8928) (Alexandre Daubois, Jakub Zelenka)
+  . Fixed GHSA-w8hw-w9fx-j79w and GHSA-6wmf-4rv5-p3rp (Avoid state corruption
+    via bailout). (CVE-2026-109618, CVE-2026-109619)
 
 - Date:
   . Fixed GHSA-gr4f-wgx5-jpfv (Timezone cache use-after-free can lead to remote
     code execution). (CVE-2026-129496) (Ilija Tovilo)
 
+- Filter:
+  . Fixed bug GHSA-w8qr-v226-r27w (Filter bypass in filter_var
+    FILTER_VALIDATE_URL). (CVE-2024-5458) (nielsdos)
+
 - FPM:
+  . Fixed bug GHSA-865w-9rf3-2wh5 (Logs from childrens may be altered).
+    (CVE-2024-9026) (Jakub Zelenka)
+  . Fixed GHSA-7qg2-v9fj-4mwv (XSS within status endpoint). (CVE-2026-6735)
+    (Jakub Zelenka)
+  . Fixed GHSA-62xp-839h-2637 (IPv6 ACL bypass in FastCGI listen.allowed_clients
+    due to partial address comparison). (CVE-2026-91768) (Alexandre Daubois)
+  . Fixed GHSA-jm4m-qfqx-967m (PHP-FPM epoll use-after-free can lead to local
+    privilege escalation). (CVE-2026-129291) (Ian P. Christian, Nora Dossche)
+  . Fixed GHSA-3mg3-cr28-46gc (PHP-FPM status endpoint XSS via unescaped user
+    and script fields). (CVE-2026-129292) (Jakub Zelenka)
+  . Fixed GHSA-q8fm-p8fx-h6r6 (PHP-FPM sample status page XSS via status values
+    inserted as HTML). (CVE-2026-150387) (Jakub Zelenka)
   . Fixed GHSA-qc49-hpvq-g2w6 (PHP-FPM request smuggling through an unread HTTP
     request body). (CVE-2026-129289) (Jakub Zelenka)
 
+- GD:
+  . Fixed libgd vulnerability (backported libgd patch). (CVE-2026-9672) (Pierre
+    Joye)
+
+- LibXML:
+  . Fixed GHSA-p3x9-6h7p-cgfc (libxml streams use wrong `content-type` header
+    when requesting a redirected resource). (CVE-2025-1219) (timwolla)
+
+- MBString:
+  . Fixed GHSA-wm6j-2649-pv75 (Null pointer dereference in
+    php_mb_check_encoding() via mb_ereg_search_init()). (CVE-2026-7259)
+    (vi3tL0u1s)
+
+- MySQLnd:
+  . Fixed bug GHSA-h35g-vwh6-m678 (Leak partial content of the heap through heap
+    buffer over-read). (CVE-2024-8929) (Jakub Zelenka)
+  . Fixed GHSA-r6x9-5r99-36j7 (Various packet overreads in mysqlnd wire
+    protocol). (CVE-2025-1218) (Jakub Zelenka, Nora Dossche)
+  . Fixed GHSA-588p-2r25-9crr (Mysqlnd over-reads in greeting and column
+    definition packets). (CVE-2026-151083) (Kamil Tekiela)
+  . Fixed GHSA-2pc2-jj6q-5rph (MySQL string escaping bypass with the gb18030
+    charset can lead to SQL injection). (CVE-2026-151070) (KentarouTakeda)
+  . Fixed crash when invalid result set metadata is rejected (freeing an
+    uninitialized EOF packet; reachable after the packet over-read fixes).
+
+- Opcache:
+  . Fixed GHSA-846w-7xwm-8x7c (OPcache shared cache type confusion can crash PHP
+    workers). (CVE-2026-150690) (Levi Morrison)
+  . Fixed GHSA-72xx-jh52-448m (JIT memory corruption after a process is
+    terminated during a compilation). (CVE-2026-150691) (Kévin Dunglas)
+
+- OpenSSL:
+  . Fixed bug GH-22187 (Memory corruption (zend_mm_heap corrupted) in
+    openssl_encrypt with AES-WRAP-PAD). (CVE-2026-14355) (David Carlier)
+  . Fixed GHSA-xr7j-rvgx-xq5p (Heap buffer overflow in
+    php_openssl_matches_wildcard_name() on crafted server certificate wildcard
+    CN). (CVE-2026-91767) (Jakub Zelenka)
+  . Fixed GHSA-vvx9-73fr-5jjx (TLS hostname verification falls back to CN after
+    SAN mismatch). (CVE-2026-91769) (Jakub Zelenka)
+
+- Phar:
+  . Fixed GHSA-j3wh-g957-2m85 (Integer overflow in phar_tar_number() allowing
+    TAR archive entry injection). (CVE-2026-6103) (Jakub Zelenka)
+  . Fixed GHSA-vc5h-9ppw-p5f3 (Crash via recursive symlinks). (CVE-2026-7260)
+    (Jakub Zelenka)
+  . Fixed GHSA-68fq-fh7h-f8gr (PHAR OpenSSL signature bypass via algorithm
+    downgrade). (CVE-2026-128090) (Alexandre Daubois)
+
 - Session:
+  . Fixed GHSA-fm2m-fjf5-v3cp (Partially overwritten session files can lead to
+    remote code execution). (CVE-2026-126714) (Ilija Tovilo)
+  . Fixed GHSA-g3vh-838c-65v7 (Use-after-free after interrupted session
+    shutdown). (CVE-2026-129481) (Arnaud Le Blanc, Jakub Zelenka)
+  . Fixed GHSA-8mvj-9vcm-2r68 (Session files handler leaks path existence in
+    strict mode). (CVE-2026-150728) (Alexandre Daubois)
   . Fixed GHSA-658j-r8rw-q6mx (Session serializer mismatch can lead to remote
     code execution). (CVE-2026-115560) (Arnaud Le Blanc)
 
+- SOAP:
+  . Fixed GHSA-453j-q27h-5p8x (NULL Pointer Dereference in PHP SOAP Extension
+    via Large XML Namespace Prefix). (CVE-2025-6491) (Lekssays, nielsdos)
+  . Fixed GHSA-cj93-vc83-wgqv (Integer overflow to buffer overflow in SOAP HTTP
+    parsing). (CVE-2025-14181) (Nora Dossche, Jakub Zelenka)
+  . Fixed GHSA-85c2-q967-79q5 (Stale SOAP_GLOBAL(ref_map) pointer with Apache
+    Map). (CVE-2026-6722) (ilutov)
+  . Fixed GHSA-m33r-qmcv-p97q (Use-after-free after header parsing failure with
+    SOAP_PERSISTENCE_SESSION). (CVE-2026-7261) (ilutov)
+  . Fixed GHSA-hmxp-6pc4-f3vv (Broken Apache map value NULL check).
+    (CVE-2026-7262) (ilutov)
+  . Fixed GHSA-q23r-hr55-xmpg (SOAP information disclosure through malformed
+    array dimensions). (CVE-2026-15353) (Alexandre Daubois)
+  . Fixed GHSA-rgrp-mwpx-f6rm (Unbounded recursion in server-side
+    cleanup_xml_node()). (CVE-2026-91765) (Alexandre Daubois)
+  . Fixed GHSA-4646-p932-gw34 (SOAP use-after-free when processing DTD entity
+    references). (CVE-2026-129506) (Jakub Zelenka)
+  . Fixed GHSA-m3cq-rxj5-32q9 (SOAP WSDL schema attribute that refers to itself
+    can crash PHP). (CVE-2026-151055) (Alexandre Daubois)
+  . Fixed GHSA-2j6r-mvv5-p6pf (SOAP WSDL schema group references resolved
+    without a depth limit can crash PHP). (CVE-2026-151056) (Alexandre Daubois,
+    Ilia Alshanetsky)
+
 - Standard:
+  . Fixed bug GHSA-wpj3-hf5j-x4v4 (__Host-/__Secure- cookie bypass due to
+    partial CVE-2022-31629 fix). (CVE-2024-2756) (nielsdos)
+  . Fixed bug GHSA-h746-cjrr-wfmr (password_verify can erroneously return true,
+    opening ATO risk). (CVE-2024-3096) (Jakub Zelenka)
+  . Fixed GHSA-3cr5-j632-f35r (Null byte termination in hostnames).
+    (CVE-2025-1220) (Jakub Zelenka)
+  . Fixed GHSA-h96m-rvf9-jgm2 (Heap buffer overflow in array_merge()).
+    (CVE-2025-14178) (ndossche)
+  . Fixed GHSA-m8rr-4c36-8gq4 (Consistently pass unsigned char to ctype.h
+    functions). (CVE-2026-7258) (ilutov)
+  . Fixed GHSA-96wq-48vp-hh57 (Signed integer overflow of char array offset).
+    (CVE-2026-7568) (TimWolla)
+  . Fixed GHSA-fpwc-w8rq-cr92 (Cross-origin credential leak in HTTP stream
+    wrapper redirects). (CVE-2026-91766) (Alexandre Daubois, Jakub Zelenka)
+  . Fixed GHSA-88hq-2827-7pg6 (Out-of-bounds read in convert.* stream filters
+    when line-break-chars contains NUL). (CVE-2026-92842) (geeknik)
+  . Fixed GHSA-7875-c8px-7q5f (Out-of-bounds read in the HTTP stream wrapper
+    when following a redirect with an empty Location header). (CVE-2026-93682)
+    (Ilia Alshanetsky, Jordi Kroon)
+  . Fixed GHSA-mmf9-xm3v-hg2x (Denial of service through folded HTTP response
+    headers). (CVE-2026-127960) (Jakub Zelenka)
+  . Fixed GHSA-f6gg-rchx-xw8j (Mixed-case HTTPS and FTPS URLs can expose data in
+    plaintext). (CVE-2026-128064) (Jakub Zelenka)
+  . Fixed GHSA-8w5p-3fr7-83xp (Shell escaping bypass with legacy charsets can
+    lead to command injection). (CVE-2026-128988) (Jakub Zelenka)
+  . Fixed GHSA-m3cg-vcm6-v2vc (Stale multibyte state in shell escaping can hang
+    requests on ZTS builds). (CVE-2026-150185) (Jakub Zelenka)
   . Fixed bug GHSA-pc52-254m-w9w7 (Command injection via array-ish $command
     parameter of proc_open). (CVE-2024-1874) (Jakub Zelenka)
   . Fixed bug GHSA-9fcc-425m-g385 (Bypass of CVE-2024-1874).
     (CVE-2024-5585) (nielsdos)
+
+- Streams:
+  . Fixed bug GHSA-r977-prxv-hc43 (Single byte overread with
+    convert.quoted-printable-decode filter). (CVE-2024-11233) (nielsdos)
+  . Fixed bug GHSA-c5f2-jwm7-mmq2 (Configuring a proxy in a stream context might
+    allow for CRLF injection in URIs). (CVE-2024-11234) (Jakub Zelenka)
+  . Fixed GHSA-v8xr-gpvj-cx9g (Header parser of `http` stream wrapper does not
+    handle folded headers). (CVE-2025-1217) (Jakub Zelenka)
+  . Fixed GHSA-pcmh-g36c-qc44 (Streams HTTP wrapper does not fail for headers
+    without colon). (CVE-2025-1734) (Jakub Zelenka)
+  . Fixed GHSA-hgf5-96fm-v528 (Stream HTTP wrapper header check might omit basic
+    auth header). (CVE-2025-1736) (Jakub Zelenka)
+  . Fixed GHSA-52jp-hrpf-2jff (Stream HTTP wrapper truncate redirect location to
+    1024 bytes). (CVE-2025-1861) (Jakub Zelenka)
 
 03 Aug 2023, PHP 8.0.30
 

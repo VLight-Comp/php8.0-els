@@ -17,7 +17,7 @@ dnl Basic autoconf initialization, generation of config.nice.
 dnl ----------------------------------------------------------------------------
 
 AC_PREREQ([2.68])
-AC_INIT([PHP],[8.0.31-els005],[https://bugs.php.net],[php],[https://www.php.net])
+AC_INIT([PHP],[8.0.31-els01],[https://bugs.php.net],[php],[https://www.php.net])
 AC_CONFIG_SRCDIR([main/php_version.h])
 AC_CONFIG_AUX_DIR([build])
 AC_PRESERVE_HELP_ORDER
@@ -64,7 +64,9 @@ IFS=$ac_IFS
 PHP_MAJOR_VERSION=[$]1
 PHP_MINOR_VERSION=[$]2
 PHP_RELEASE_VERSION=[$]3
-PHP_EXTRA_VERSION=[$]4
+dnl ELS: the extra version may contain dots (for example -els26.12.31), so keep
+dnl everything after MAJOR.MINOR.RELEASE instead of only the fourth field.
+PHP_EXTRA_VERSION=$(echo AC_PACKAGE_VERSION | "${SED}" 's/^[[0-9]]*\.[[0-9]]*\.[[0-9]]*//')
 PHP_VERSION="$PHP_MAJOR_VERSION.$PHP_MINOR_VERSION.$PHP_RELEASE_VERSION$PHP_EXTRA_VERSION"
 PHP_VERSION_ID=`expr [$]PHP_MAJOR_VERSION \* 10000 + [$]PHP_MINOR_VERSION \* 100 + [$]PHP_RELEASE_VERSION`
 
